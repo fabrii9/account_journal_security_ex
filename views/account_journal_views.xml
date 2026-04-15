@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="view_journal_security_ex_account_journal_form" model="ir.ui.view">
+        <field name="name">journal_security_ex.account.journal.form</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account_journal_security.view_journal_security_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@string='Restringir a Usuarios']" position="after">
+                <group string="Ocultar en Desplegable de Facturas/Pagos">
+                    <field name="dropdown_user_ids" widget="many2many_tags" groups="base.group_erp_manager"/>
+                    <div class="alert alert-info" invisible="not dropdown_user_ids" colspan="2" role="alert">
+                        <p>
+                        <b>NOTA:</b> Solo los usuarios listados podrán ver este diario en el desplegable al seleccionar diario en facturas y pagos. Las facturas y asientos existentes seguirán siendo visibles para todos.
+                        </p>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
