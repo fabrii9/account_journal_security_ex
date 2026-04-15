@@ -5,7 +5,7 @@
         <field name="model">account.journal</field>
         <field name="inherit_id" ref="account_journal_security.view_journal_security_account_journal_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//group[@string='Restringir a Usuarios']" position="after">
+            <xpath expr="//field[@name='modification_user_ids']/.." position="after">
                 <group string="Ocultar en Desplegable de Facturas/Pagos">
                     <field name="dropdown_user_ids" widget="many2many_tags" groups="base.group_erp_manager"/>
                     <div class="alert alert-info" invisible="not dropdown_user_ids" colspan="2" role="alert">
